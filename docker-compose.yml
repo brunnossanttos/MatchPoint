@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: matchpoint_db
+    environment:
+      POSTGRES_DB: matchpoint
+      POSTGRES_USER: matchpoint
+      POSTGRES_PASSWORD: matchpoint123
+    ports:
+      - "5432:5432"
+    volumes:
+      - matchpoint_pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  matchpoint_pgdata:
